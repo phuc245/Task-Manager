@@ -52,8 +52,6 @@
 ## 3. Những điểm có thể cải thiện
 
 Nếu có thêm thời gian, dự án có thể được nâng cấp với các tính năng sau:
-
-- Kiểm thử tự động (Testing): Viết thêm unit test (với Vitest) và integration test để đảm bảo code chạy ổn định và dễ bảo trì.
-- Quản lý trạng thái nâng cao: Tích hợp một thư viện như Redux Toolki hoặc Zustand để quản lý state toàn cục tốt hơn khi ứng dụng trở nên phức tạp.
+- Thêm chatbot quản lý công việc
 - Backend và Đồng bộ hóa: Xây dựng API và cơ sở dữ liệu để người dùng có thể đăng nhập, quản lý và đồng bộ hóa công việc của mình trên nhiều thiết- bị.
 - Tối ưu UX: Thêm tính năng kéo-thả (drag-and-drop) để sắp xếp công việc.
