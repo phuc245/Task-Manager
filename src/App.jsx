@@ -50,7 +50,7 @@ function App() {
           <TaskForm addTask={addTask} />
         </Card>
 
-        <Card title="Thống kê & Cảnh báo" bordered={false} style={{ marginBottom: 24, borderRadius: 12 }}>
+        <Card title="Tổng quan hiệu suất" bordered={false} style={{ marginBottom: 24, borderRadius: 12, boxShadow: "0 2px 8px rgba(0,0,0,0.05)" }}>
           <Statistics tasks={tasks} />
           <DeadlineAlert tasks={tasks} />
         </Card>

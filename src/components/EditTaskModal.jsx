@@ -1,19 +1,21 @@
-import { useState } from "react";
-import { Modal, Form, Input, DatePicker, Select, Button } from "antd";
-import dayjs from "dayjs"; // Thêm import dayjs
+import React, { useEffect } from "react"; // Dùng useEffect chuẩn hơn useState để update form
+import { Modal, Form, Input, DatePicker, Select, Button, Space } from "antd";
+import dayjs from "dayjs";
 
 const { Option } = Select;
 
 function EditTaskModal({ task, onSave, onClose }) {
   const [form] = Form.useForm();
 
-  // Khởi tạo form với dữ liệu task
-  useState(() => {
-    form.setFieldsValue({
-      title: task.title,
-      deadline: task.deadline ? dayjs(task.deadline) : undefined, // Chuyển string thành dayjs object
-      status: task.status,
-    });
+  // Mỗi khi task thay đổi, cập nhật lại giá trị cho Form
+  useEffect(() => {
+    if (task) {
+      form.setFieldsValue({
+        title: task.title,
+        deadline: task.deadline ? dayjs(task.deadline) : undefined,
+        status: task.status,
+      });
+    }
   }, [task, form]);
 
   const handleFinish = (values) => {
@@ -29,52 +31,49 @@ function EditTaskModal({ task, onSave, onClose }) {
   return (
     <Modal
       open={true}
-      title="Sửa công việc"
+      title="📝 Chỉnh sửa công việc"
       onCancel={onClose}
       footer={null}
       centered
+      destroyOnClose // Xóa dữ liệu cũ khi đóng modal
     >
       <Form
         form={form}
         layout="vertical"
         onFinish={handleFinish}
-        initialValues={{
-          title: task.title,
-          deadline: task.deadline ? dayjs(task.deadline) : undefined, // Sửa ở đây
-          status: task.status,
-        }}
+        style={{ marginTop: 16 }}
       >
         <Form.Item
           label="Tên công việc"
           name="title"
-          rules={[{ required: true, message: "Nhập tên công việc!" }]}
+          rules={[{ required: true, message: "Vui lòng nhập tên công việc!" }]}
         >
-          <Input />
+          <Input placeholder="Ví dụ: Học ReactJS..." allowClear />
         </Form.Item>
 
-        <Form.Item
-          label="Hạn chót"
-          name="deadline"
-        >
-          <DatePicker style={{ width: '100%' }} />
+        <Form.Item label="Hạn chót" name="deadline">
+          <DatePicker style={{ width: '100%' }} placeholder="Chọn ngày hết hạn" />
         </Form.Item>
 
         <Form.Item
           label="Trạng thái"
           name="status"
-          rules={[{ required: true, message: "Chọn trạng thái!" }]}
+          rules={[{ required: true, message: "Vui lòng chọn trạng thái!" }]}
         >
-          <Select>
-            <Option value="pending">Chưa hoàn thành</Option>
-            <Option value="completed">Đã hoàn thành</Option>
+          <Select placeholder="Chọn trạng thái">
+            <Option value="CHƯA LÀM"> Chưa làm</Option>
+            <Option value="ĐANG LÀM"> Đang làm</Option>
+            <Option value="ĐÃ XONG"> Đã xong</Option>
           </Select>
         </Form.Item>
 
-        <Form.Item>
-          <Button type="primary" htmlType="submit" style={{ marginRight: 8 }}>
-            Lưu
-          </Button>
-          <Button onClick={onClose}>Hủy</Button>
+        <Form.Item style={{ marginBottom: 0, textAlign: 'right' }}>
+          <Space>
+            <Button onClick={onClose}>Hủy</Button>
+            <Button type="primary" htmlType="submit">
+              Lưu thay đổi
+            </Button>
+          </Space>
         </Form.Item>
       </Form>
     </Modal>
