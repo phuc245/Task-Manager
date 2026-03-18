@@ -10,51 +10,61 @@ const statusColor = {
 
 function TaskItem({ task, onEdit, onDelete }) {
   return (
-    <li
-      className="task-item"
+    <div
       style={{
         display: "flex",
         alignItems: "center",
-        justifyContent: "space-between",
-        padding: "12px 8px",
+        padding: "12px 16px",
         borderBottom: "1px solid #f0f0f0",
-        background: task.status === "ĐÃ XONG" ? "#f6ffed" : task.status === "ĐANG LÀM" ? "#e6f7ff" : "#fff",
+        backgroundColor: task.status === "ĐÃ XONG" ? "#f6ffed" : "#fff",
         transition: "background 0.2s",
+        cursor: "default",
       }}
+      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = task.status === "ĐÃ XONG" ? "#e6ffdb" : "#f5f5f5"}
+      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = task.status === "ĐÃ XONG" ? "#f6ffed" : "#fff"}
     >
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ fontWeight: 500, fontSize: 16 }}>{task.title}</span>
-        {task.deadline && (
-          <span style={{ marginLeft: 12, color: "#b83232", fontSize: 13 }}>
-            Deadline: {task.deadline}
-          </span>
-        )}
-        <Tag color={statusColor[task.status]} style={{ marginLeft: 12 }}>
+      {/* Cột Tên */}
+      <div style={{ width: "40%", fontWeight: 500, wordBreak: "break-word", paddingRight: 8 }}>
+        {task.title}
+      </div>
+
+      {/* Cột Deadline */}
+      <div style={{ width: "20%", color: task.deadline ? "#b83232" : "#999" }}>
+        {task.deadline || "--"}
+      </div>
+
+      {/* Cột Trạng thái */}
+      <div style={{ width: "20%" }}>
+        <Tag
+          color={statusColor[task.status] || "default"}
+          style={{ minWidth: 90, textAlign: "center", margin: 0 }}
+        >
           {task.status}
         </Tag>
       </div>
-      <div style={{ display: "flex", gap: 8 }}>
+
+      {/* Cột Hành động */}
+      <div style={{ width: "20%", display: "flex", justifyContent: "center", gap: 8 }}>
         <Tooltip title="Sửa">
           <Button
             icon={<EditOutlined />}
             type="primary"
             shape="circle"
+            size="small"
             onClick={() => onEdit(task)}
-            style={{ border: "none" }}
           />
         </Tooltip>
         <Tooltip title="Xóa">
           <Button
             icon={<DeleteOutlined />}
-            type="default"
             danger
             shape="circle"
+            size="small"
             onClick={() => onDelete(task.id)}
-            style={{ border: "none" }}
           />
         </Tooltip>
       </div>
-    </li>
+    </div>
   );
 }
 
